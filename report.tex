@@ -1,0 +1,347 @@
+\documentclass[UTF8,12pt,a4paper,zihao=-4,eng=true]{ctexart}
+\input{./template/settings.tex}
+\graphicspath{{pics/}{../figures/}}
+
+%% 信息
+\title{蛋白质脂酰化修饰简介}
+\author{高旭帆}
+\stuId{xxx}
+\major{生物物理学}
+\college{生命科学学院}
+\course{蛋白质组学}
+% 若不需要，请注释掉这些内容
+%\subtitle{这是一个副标题}  % 现在还显示不了
+%\advisor{周如鸿 教授}  % 现在还显示不了
+%\collaborator{某某某}
+\date{2023年4月30日}
+\extrainfo{不拉不拉}{花不拉几}
+\myabstract{This essay provides an overview of common protein fatty acylation, focusing N-myristoylation and S-palmitoylation.
+N-myristoylation involves the transfer of a myristoyl group to the N-terminal glycine of a protein by N-myristoyltransferase, while S-palmitoylation involves the transfer of a palmitoyl group to the thiol group of cysteine residues by palmitoyltransferases. 
+N-acylation is generally irreversible, while S-palmitoylation is reversible.
+Membrane binding of myristoylated proteins requires a second functional group, such as a palmitoyl group, to stably anchor them to the lipid bilayer, while S-palmitoylation can be removed to dissociate them from the membrane. 
+Flexible alteration of the modification state is crucial for their regulation of various cellular processes, including apoptosis, cell signaling, protein localization and viral assembly. 
+These important post-translational modifications shed light on the mechanisms of diseases, such as viral infection, diabetes, and cancer, and provide potential targets for therapeutic intervention.}
+\mykeywords{浙江大学；课程作业论文；LaTeX模板}  
+% TODO: 直接检测这个field有没有定义
+%\pageheader{这是页眉}%暂时的页眉，还没完善
+
+\begin{document}
+% 设置标题
+%\twocolumntrue % 打开双栏，否则单栏
+\abstracttrue
+%\keywordstrue
+\input{./template/titlepage.tex} % 单独页标题
+%\input{./template/normaltitle.tex} % 正常标题，不允许也不应有双栏
+% 双栏版，可能要调列表行距
+
+%sas\footnote{sfdafsafd}
+
+\section{Introduction}
+
+Protein acylation is a protein modification in which fatty acyl groups are attached to peptide chains. Depending on the different acyl group receptors, it can be further divided into N-acylation, S-acylation, and O-acylation.
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=\linewidth]{lipid-acylation}
+	\caption{Common protein fatty acylation. Adopted from \citet{Resh2016}.}
+	\label{fig:lipid-acylation}
+\end{figure}
+
+\section{N-myristoylation}
+
+\subsection{The myristoylation reaction}
+
+N-acylation involves the formation of an amide bond between a fatty acid and the amino group at the end of a peptide chain or the side chain amino group of lysine. N-myristoylation is the most common N-acylation, in which myristic acid is transferred to the N-terminal glycine of a protein by N-myristoyltransferase (NMT). The acyl donor for NMT is myristoyl-CoA, and the reaction proceeds as shown in Fig. \ref{fig:myristoylation}A. N-myristoylation is irreversible, and there is currently no known enzyme to remove it. However, the protease IpaJ from some bacteria can cleave myristoylated glycine from the N-terminus of host proteins.
+%N-脂酰化是脂肪酸与肽链末端氨基或赖氨酸侧链氨基形成酰胺键。哺乳动物细胞中至少有150多种蛋白质的N-末端甘氨酸被豆蔻酸（14:0）酰化。这些蛋白质通常包含N末端共有序列：Met-Gly-XXX-Ser / Thr。其中最常见的是N-terminal glycine的豆蔻酰化（N-myristoylation），由N-豆蔻酰基转移酶（N-myristoyltransferase，NMT，EC 2.3.1.97）催化。因为NMT接受N-端甘氨酸作为酰基受体，所以先由甲硫氨酸氨肽酶（MetAP）除去甲硫氨酸，将Gly暴露为N末端氨基酸。NMT的酰基供体是豆蔻酰辅酶A，动力学为有序机制。如图\ref{fig:myristoylation}A所示，豆蔻酰辅酶A先与酶结合，将烃链插入酶的疏水口袋，导致形成肽链结合位点，从而形成三元复合物。然后将酰基转移到甘氨酸上，依次释放辅酶A和酰化产物。甘氨酸的豆蔻酰化是不可逆的，目前在人体中尚未发现去豆蔻酰化酶。但是，志贺氏菌表达一种半胱氨酸蛋白酶IpaJ，可以从宿主蛋白的N-末端切除豆蔻酰甘氨酸。
+
+During apoptosis, some proteins are cleaved by caspases, exposing a new N-terminal glycine residue. This N-terminal can also undergo post-translational modification by NMT, where a myristoyl group is added. More than 40 such proteins have been identified, including PAK2, actin, and BID. Some of these products can target mitochondria and regulate apoptosis. The myristoylation of the C-terminal of PAK2, can lead to its localization to specific subcellular compartments, participating in the apoptosis (Fig. \ref{fig:myristoylation}B).
+%在凋亡过程中，一些蛋白会被Caspase切割，暴露出新的N端glycine，这样的N端也可以进行翻译后修饰，同样经NMT催化加上豆蔻酰基。这种蛋白有40多个，包括PAK2、肌动蛋白、BID等。其中某些产物可以靶向线粒体，调控细胞凋亡。如图\ref{fig:myristoylation}B所示，PKA2的C端的豆蔻酰化会导致其定位到特定的亚细胞区室，参与凋亡过程。
+
+Glycine is the only residue to act as the substrate of NMT, so Gly-Ala mutation (G2A) is introduced by researchers to generate mutants without N-myristoylation.
+%甘氨酸是唯一可以作为NMT底物的残基，所以实验室中通常使用Gly-Ala（G2A）突变产生非豆蔻酰化的蛋白突变体。
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=\linewidth]{myristoylation}
+	\caption{Mechanisms of protein N-myristoylation. Adopted from \citet{Wang2021}.}
+	\label{fig:myristoylation}
+\end{figure}
+
+\subsection{Membrane binding}
+
+%大多数N-豆蔻酰化的蛋白是膜结合的。豆蔻酰基可以提供约8\ kcal/mol的能量，但不足以将豆蔻酰化蛋白稳定地锚定在脂双层上。所以豆蔻酰化的蛋白质还需要第二种信号，如蛋白上的疏水区、碱性区或另一种脂修饰等。
+%一些N-豆蔻酰化蛋白，如c-Src、MARCKS、组蛋白等，包含一个与豆蔻酰基协同作用的强碱性区域，可以与带负电荷的膜磷脂发生静电相互作用，从而提供第二种膜亲和力。
+Most N-myristoylated proteins are bound to the membrane. Myristoylation provides about 8 kcal/mol of binding energy, but it is not enough to stably anchor myristoylated proteins to the lipid bilayer. Therefore, they require a second functional group, such as a hydrophobic region, a basic region, or another lipid modification, on the protein.
+Some N-myristoylated proteins, such as c-Src, MARCKS, histones, contain a strongly basic region that synergistically interacts with myristoyl groups and electrostatically interact with negatively charged membrane phospholipids, providing a second membrane affinity.
+
+%\begin{figure}[!h]
+%	\centering
+%	\includegraphics[width=\linewidth]{myristoylation-membrane}
+%	\caption{Common protein fatty acylation. Adopted from \citet{Wang2021}.}
+%	\label{fig:myristoylation-membrane}
+%\end{figure}
+
+%更普遍的N-豆蔻酰化蛋白调控机制是豆蔻酰开关，即通过将豆蔻酰基暴露在蛋白表面或掩埋于内部疏水口袋，来控制蛋白质的膜结合状态。控制豆蔻酰基转换的方式有多种，如配体开关（通过Ca离子、GTP等配体的结合触发转换）、静电开关（通过蛋白激酶C的磷酸化降低碱性区的正电荷）、熵开关（通过多聚体的形成或解聚驱动豆蔻酰基翻转，如HIV-1 Gag的MA域）等。
+The cell possesses various mechanisms to regulate the membrane-binding state of N-myristoylated proteins. These methods involve controlling the conversion of the myristoyl group, as shown in Figure \ref{fig:myristoylation-membrane2}. For example, the conversion can be triggered by the binding of ligands such as Ca\textsuperscript{2+} ions or GTP (ligand switch), or by reducing the positive charge of the basic region through phosphorylation by protein kinase C (electrostatic switch). Additionally, the formation or dissociation of oligomers can drive myristoyl group flipping (entropy switch), while palmitoylation can enhance the membrane affinity of the myristoyl group (myristoyl-palmitoyl switch). These regulations can either perturb the second functional group or alter the burying state of the myristoyl group in internal hydrophobic pockets.
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=\linewidth]{myristoylation-membrane2}
+	\caption{N-myristoyl switch. Adopted from \citet{Yuan2020}.}
+	\label{fig:myristoylation-membrane2}
+\end{figure}
+
+\subsection{Regulation of functions}
+
+%N-豆蔻酰化修饰赋予蛋白灵活可变的膜结合能力，用于调控某些细胞过程。例如，N-豆蔻酰化的Akt1倾向于在富含胆固醇的细胞膜区域积聚，并积极刺激下游信号传导。
+%酵母蛋白酶体Rpt2亚基的N-豆蔻酰化有助于蛋白酶体进入细胞核，降解其中的错误折叠蛋白。在Rpt2-G2A和Rpt-G2Δ（Δ表示缺失）细胞中，缺乏豆蔻酰化的蛋白酶体无法充分转运到细胞核，导致细胞核中错误折叠蛋白积累。
+N-myristoylation confers flexible membrane affinities to proteins, regulating certain cellular processes. Host NMT myristoylates the MA domain of Gag, the precursor protein of the HIV-1 virus capsid. This modification is critical for the assembly of HIV, as polymerization between Gags can trigger an entropy switch that converts the myristoyl group to the exposed conformation, thereby powering the protein assembly (Fig. \ref{fig:function}b). N-myristoylated Akt1 accumulates in cholesterol-rich regions of the cell membrane and actively stimulates downstream signaling (Fig. \ref{fig:function}e). N-myristoylation of the yeast proteasome Rpt2 subunit promotes its entry into the nucleus, where it can degrade misfolded proteins. In Rpt2-G2A and Rpt-G2Δ\footnote{Δ indicates deletion} cells lacking myristoylation, the proteasome cannot be transported to the nucleus efficiently, leading to the accumulation of misfolded proteins in the nucleus (Fig. \ref{fig:function}f). 
+
+\begin{figure}[!h]
+	\centering	
+	\includegraphics[width=0.5\linewidth]{gag}
+	
+	\includegraphics[width=\linewidth]{proteosome}
+	\caption{N-myristoylation regulates functions of various proteins. Adopted from \citet{Yuan2020}.}
+	\label{fig:function}
+\end{figure}
+
+%\begin{figure}[!h]
+%	\centering
+%	\includegraphics[width=0.5\linewidth]{gag}
+%	\caption{Common protein fatty acylation. Adopted from \citet{Yuan2020}.}
+%	\label{fig:gag}
+%\end{figure}
+
+%豆蔻酸通过增强ARF1的N-豆蔻酰化，促进STING由ERGIC向自噬溶酶体降解方向流动，进而促进STING的蛋白质自噬降解并抑制IFN的过度释放。然而，病毒通过导致生物体脂质代谢紊乱，降低豆蔻酸的生物合成，抑制自噬通路的活性从而避免病毒在感染早期被自噬囊泡包裹并降解，为病毒免疫逃逸提供契机。
+%NMT1 通过催化细胞内 VILIP3 蛋白的豆蔻酰基化修饰来促进 VILIP3 的稳定性。地氯雷他定直接与 NMT1 结合，并通过抑制 NMT1酶活发挥抗癌活性。这些发现不仅突出了 NMT1 作为肝癌预后生物标志物和治疗靶点的潜力，而且提示地氯雷他定是一个潜在肝癌治疗药物。
+
+%\begin{figure}[!h]
+%	\centering
+%	\includegraphics[width=\linewidth]{arf}
+%	\caption{Common protein fatty acylation. Adopted from \citet{Wang2021}.}
+%	\label{fig:arf}
+%\end{figure}
+
+\section{S-palmitoylation}
+
+\subsection{The S-palmitoylation reaction}
+
+%参与S-酰化的脂肪酸中，棕榈酸平均占74％，硬脂酸占22％，油酸占4％。而且棕榈酸发现最早，所以一些文献将所有的S-脂酰化统称为S-棕榈酰化。
+%
+%S-酰化是翻译后修饰，发生在高尔基体。催化这一反应的酶属于蛋白质酰基转移酶（protein acyltransferase，PAT）家族，含有DHHC（Asp-His-His-Cys）序列，所以称为DHHC-PAT。由于DHHC基序形成锌指结构域，因此编码这些酶的基因称为含锌指DHHC（zDHHC）。
+%S-棕榈酰化通过两步机制进行。第一步是DHHC基序中的半胱氨酸残基被来自棕榈酰-CoA的棕榈酸酰化，形成酰基酶中间体。这一步通常称为自棕榈酰化。第二步是将棕榈酰基部分转移到蛋白质底物中的半胱氨酸巯基上。
+%与N-脂酰化不同的是，S-酰化是一种可逆脂修饰，脱酰基反应由酰基蛋白质硫酯酶（acyl-protein thioesterase，APT）催化。
+%不同蛋白的S-酰化和脱酰基反应速率差别很大
+
+S-acylation is a post-translational modification that occurs in the Golgi apparatus. S-palmitoylation is the earliest and most common type of S-acylation, with some literature using the term interchangeably with all S-fatty acylation.
+
+The enzyme responsible for catalyzing this reaction belongs to the protein acyltransferase (PAT) family and contains the DHHC (Asp-His-His-Cys) sequence, making it a DHHC-PAT enzyme. These enzymes are encoded by genes containing zinc finger domains, and are thus called zinc finger-containing DHHC (zDHHC) enzymes. The roles of palmitoyltransferases zDHHCs in many biological processes are well established, and dysregulation of palmitoylation leads to a series of consequences in a tissue-specific manner \citep{Hu2021}.
+
+S-palmitoylation proceeds through a two-step mechanism (Fig. \ref{fig:s-palmitoylation}): self-palmitoylation of cysteine residues in the DHHC motif by palmitoyl-CoA to form an acylase intermediate, followed by transfer of the palmitoyl moiety to the thiol group of a cysteine residue on a protein substrate.
+
+Unlike N-fatty acylation, S-acylation is a reversible lipid modification, with the deacylation reaction catalyzed by acyl-protein thioesterase (APT). The rate of acylation and deacylation determine the protein's palmitoylation state and function.
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=\linewidth]{s-palmitoylation}
+	\caption{Mechanisms of protein S-palmitoylation. Adopted from \citet{Anderson2016}.}
+	\label{fig:s-palmitoylation}
+\end{figure}
+
+%棕榈酰基转移酶DHHCs在许多生物过程中的作用已经确立，其介导的棕榈酰化失调会导致一系列后果，这些病理后果以组织特异性的方式发生，如ZDHHC3、7、9、13和15参与神经疾病的发病机制；ZDHHC7和20与癌症有关；ZDHHC1、5、11、13、21参与代谢性疾病；ZDHHC2、3、6、7、8、15、19和20参与感染性疾病。 
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.7\linewidth]{zdhhc}
+	\caption{zDHHCs is involved in many diseases. Adopted from \citet{Hu2021}.}
+	\label{fig:zdhhc}
+\end{figure}
+
+\subsection{Examples}
+
+%S-酰化的底物多数是膜蛋白，主要包括跨膜蛋白和外周膜蛋白两大类。前者包括离子通道、受体、转运蛋白等，后者往往具有双重脂修饰，用于增强膜亲和力及状态调控，如Ras蛋白等。一些重要的癌症相关蛋白是被棕榈酰化修饰的。一个经典的例子是RAS家族的小GTPases，HRAS、NRAS和KRAS-4A都会发生可逆地S-棕榈酰化，这对于定位质膜并能够转化细胞至关重要，决定了运输和信号特性。
+S-acylation is a post-translational modification that plays a crucial role in modifying membrane proteins, including transmembrane proteins and peripheral membrane proteins. Transmembrane proteins that undergo S-acylation include ion channels, receptors, and transporters, while peripheral membrane proteins often have dual lipid modifications that enhance membrane affinity and help with regulation, such as Ras proteins. Notably, several important cancer-related proteins undergo reversible S-palmitoylation, including the classic example of the small GTPases of the RAS family, namely HRAS, NRAS, and KRAS-4A. This modification is critical for membrane targeting and transformation of the cell.
+
+%该研究发现人体组织胰岛素的过量生产与棕榈酰化过程相关，这种棕榈酰化作用可被酰基蛋白硫酯酶1（APT1）逆转。通过棕榈酰化蛋白质组学发现，Scamp1是APT1的底物，定位于胰岛素分泌颗粒，敲低Scamp1会引起胰岛素分泌过多，促进β细胞衰竭，提示棕榈酰化参与糖尿病的发病过程。该研究不仅有助于理解糖尿病发病机制，同时为高风险人群提供了预防或延缓糖尿病的潜在靶点。
+In a recent study, \citet{Dong2023} revealed a relationship between overproduction of insulin in human tissue and palmitoylation, which could be reversed by acyl protein thioesterase 1 (APT1). Through the use of palmitoylation proteomics, the researchers identified Scamp1 as a substrate of APT1 located on insulin secretory granules. Knockdown of Scamp1 resulted in excessive insulin secretion, which promoted β cell failure, indicating that palmitoylation is involved in the pathogenesis of diabetes. These findings not only provide a deeper understanding of the mechanism of diabetes, but also offer potential targets for the prevention or delay of diabetes in high-risk populations.
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=\linewidth]{diabetes}
+	\caption{S-palmitoylation of Scamp1 is key to insulin secretion. Adopted from \citet{Dong2023}.}
+	\label{fig:diabetes}
+\end{figure}
+
+%在病毒感染期间，SARS-CoV-2 S发生大量棕榈酰化修饰，尤其是SARS-CoV-2 S在内质网和高尔基体内10个胞质半胱氨酸上发生快速棕榈酰化。进一步研究表明，SARS-CoV-2 S棕榈酰化在病毒包膜内产生富含胆固醇的脂质结构域，棕榈酰化和脂质生物合成途径促进新冠病毒的传染性。该研究指向棕榈酰化修饰酶和脂质生物合成酶是新型抗病毒治疗靶点。
+During viral infection, the SARS-CoV-2 Spike protein undergoes extensive palmitoylation within the endoplasmic reticulum and Golgi apparatus, especially on ten cytoplasmic cysteine residues. Further research shows that SARS-CoV-2 Spike palmitoylation generates cholesterol-rich lipid domains within the viral envelope, which promote the infectivity of the virus\cite{Mesquita2021}. This suggests that palmitoylation enzymes and lipid biosynthesis enzymes are potential targets for new antiviral therapies.
+
+%上海交大许杰团队此前报道发现PD-L1棕榈酰化的存在，并对其进行了深入的功能和机制探究，这种修饰通过阻断PD-L1的泛素化来稳定PD-L1，从而抑制溶酶体对PD-L1的降解。并设计了一种竞争性的PD-L1棕榈酰化抑制剂，可降低肿瘤细胞中PD-L1的表达，以增强T细胞对肿瘤的免疫。这一研究为克服PD-L1介导的癌症免疫逃逸提供了新的策略。
+\citet{Yao2019} discovered the existence of PD-L1 palmitoylation and conducted in-depth functional and mechanistic studies. This modification stabilizes PD-L1 by blocking its ubiquitination site, thereby inhibiting lysosomal degradation of PD-L1. They also designed a competitive PD-L1 palmitoylation inhibitor that can reduce PD-L1 expression in tumor cells and enhance T cell immunity against tumors. This study provides a new strategy to overcome PD-L1-mediated cancer immune escape.
+
+\begin{figure}[!ht]
+	\centering    
+	\subfigure[] {
+		\label{fig:a}     
+		\includegraphics[width=0.45\columnwidth]{sars-cov-2}  
+	}     
+	\subfigure[] { 
+		\label{fig:b}     
+		\includegraphics[width=0.45\columnwidth]{pd-l1}     
+	}
+	\caption{DHHCs in immunity and cancer progress. (a) Palmitoylation of spike protein enhances of SARS-CoV-2 infectivity. Adopted from \citet{Mesquita2021}; Inhibition of palmitoylation reduces PD-L1 expression in tumor cell surface. Adopted from (b) \citet{Yao2019}}     
+	\label{fig:examples}     
+\end{figure}
+
+\section{Other lipid acylations}
+
+\subsection{Lysine N-myristoylation}
+Lysine residues, which posses an NH\textsubscript{2} in the side chain, can undergo acylation in proteins such as interleukin-1α, TNF-α, and histones. \citet{Komaniecki2021} reviewed common lysine fatty acylation types (Fig. \ref{fig:lysine}). 
+
+The enzyme catalyzing lysine acylation is still unknown, but a family of enzymes that remove fatty acyl groups from lysine has been identified. Sirtuins were originally characterized as NAD-dependent deacetylase enzymes, but Lin et al. demonstrated that Sirt2 and Sirt6 possess deacylase activity and preferentially hydrolyze acetyl and palmitoyl groups from lysine-acetylated histones.
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=\linewidth]{lysine}
+	\caption{Common lysine fatty acylation. Adopted from \citet{Komaniecki2021}.}
+	\label{fig:lysine}
+\end{figure}
+
+\subsection{Serine O-palmitoleoylation}
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=\linewidth]{O-palmitoleoyl}
+	\caption{Mechanism of O-palmitoleoylation on mouse Wnt3a. Adopted from \citet{Resh2016}.}
+	\label{fig:O-palmitoleoyl}
+\end{figure}
+
+%O-脂酰化是脂肪酸与丝氨酸侧链羟基生成酯键。这种修饰较为罕见，一个例子是小鼠Wnt-3a的Ser209则被棕榈油酸（16:1）酰化，这一修饰与其运输定位有关。突变体S209A无法正常分泌，而是保留在内质网中，进而导致发育异常。
+%棕榈油酰化反应在ER内腔中分两步进行。首先由硬脂酰辅酶A去饱和酶（SCD）在棕榈酰辅酶A的9位插入顺式双键，生成棕榈油酰辅酶A。然后由Porcn将其转移至Wnt蛋白。
+%Wnt的棕榈油酰化是可逆的。Notum属于α/β水解酶超家族，能够催化Wnt蛋白脱去棕榈酰基。Notum的底物结合部位只能与顺式单不饱和脂肪酸结合，因而具有高选择性。
+%Porcn缺陷导致果蝇幼虫皮肤细胞产生刺状突起。
+O-palmitoylation is the modification in which a palmitoyl is attached to a hydroxyl group on a serine residue. The palmitoylation of Wnt occurs in two steps in the ER lumen (Fig. \ref{fig:O-palmitoleoyl}). Palmitoleoyl-CoA is made from palmitoyl-CoA by stearoyl-CoA desaturase (SCD) which generates a \textit{cis} double bond at position 9, which is then transferred to the Wnt protein Ser209 by Porcn. Mutant S209A cannot be secreted normally and is retained in the endoplasmic reticulum. Porcn deficiency leads to the formation of bristle-like protrusions in Drosophila larval skin cells. 
+
+Wnt palmitoylation is reversible, and Notum, a member of the α/β hydrolase superfamily, can catalyze the removal of the palmitoyl group from Wnt protein.
+
+
+\section{Summary}
+
+The significance of fatty acylation lies in that it affects the localization and stability of proteins, playing an important role in the regulation of protein structure and function.
+%The fingerprint of N-Myristoylation and S-Palmitoylation is listed in Tab. \ref{tab:summary}. 
+
+Some online prediction programs for protein fatty acylation are available in Tab. \ref{tab:prediction}.
+
+%\begin{table}[!ht]
+%	\centering
+%	\caption{Summary}
+%	\begin{tabular}{ccc}
+%		\toprule
+%		Linkage & N-Myristoylation & S-Palmitoylation \\
+%		\midrule
+%		Residue  & N-Gly & Cys \\
+%		Modified group & NH\textsubscript{2}   & thiol group\\
+%		Reversible & No    & Yes \\
+%		Transferase & NMT1/2 & DHHC \\
+%		\bottomrule
+%	\end{tabular}%
+%	\label{tab:summary}%
+%\end{table}%
+
+\begin{table}[!ht]
+	\centering
+	\renewcommand{\arraystretch}{1.0}
+	\small
+	\caption{Prediction programs for protein fatty acylation. Adopted from \citet{Resh2016}.}
+	\label{tab:prediction}
+	\begin{tabular}{cl}
+		\toprule
+		Fatty acid modification & Website \\
+		\midrule
+		N-myristoylation &
+		\url{http://mendel.imp.ac.at/myristate/SUPLpredictor.htm} \\
+		N-myristoylation &
+		\url{http://web.expasy.org/myristoylator/} \\
+		S-palmitoylation &
+		\url{http://omictools.com/palmitoylation-site-prediction-category} \\
+		S-palmitoylation &
+		\url{http://swisspalm.epfl.ch/} \\
+		\bottomrule
+	\end{tabular}%
+\end{table}
+
+
+
+
+%参考文献
+%\setcitestyle{numbers}
+\bibliographystyle{unsrtnat}
+%\bibliographystyle{plainnat}
+%\bibliographystyle{gbt7714-2005}
+\bibliography{proteomics-course}
+%\bibliography{signaling}
+
+
+%https://mp.weixin.qq.com/s/zOgtc4VGZlHxMpCN7zj0Dg
+%https://mp.weixin.qq.com/s/s1pd9nctXLWYFBhTeEzVfQ
+%https://mp.weixin.qq.com/s/-5CkW-8pf13oF-gScgb3ng
+%https://mp.weixin.qq.com/s/ZEp0Yej-dV0qtmqL0sbpdA
+
+
+%\begin{thebibliography}{99}
+%	\bibitem{1} 陈立如,徐建军,魏益平. 质谱分析及其在肺癌分子标志物研究中的应用[J]. 肿瘤防治研究,2014,41(7):820-824. DOI:10.3971/j.issn.1000-8578.2014.07.029.
+%	\bibitem{2} 王相宜,张锦,李燕,等. 肿瘤代谢调控与肿瘤免疫治疗以及代谢分析方法研究进展[J]. 药学学报,2020,55(9):2080-2091. DOI:10.16438/j.0513-4870.2020-1025.
+%	\bibitem{3} 张小涛,侯宏卫,刘勇,王安,胡清源.基于代谢组学的头颈癌生物标志物研究进展[J].科技导报,2014,v.32;No.447(21):66-71.
+%	\bibitem{4} 陶柱萍,李灿委,王雪雪,等. 代谢组学在胃癌研究中的应用进展[J]. 中国比较医学杂志,2020,30(7):127-132. DOI:10.3969/j.issn.1671-7856.2020.07.018.
+%	\bibitem{5} 洪静,陈金联.代谢组学分析技术及其在消化道肿瘤中的应用进展[J].世界华人消化杂志,2008,No.225(01):68-75.
+%	\bibitem{6} 郭玲,邬红,李强,许川,刘羽阳.VOCs采集与分析技术在肺癌诊疗中的研究进展[J].中国肺癌杂志,2021,24(11):796-803.
+%	\bibitem{7} 陈然然,宋珍华,吴德华,龙成生,张刘睿祺.人体呼出气的分析研究与临床应用进展[J].临床检验杂志,2021,39(05):379-385.DOI:10.13602/j.cnki.jcls.2021.05.15.
+%	\bibitem{16} https://www.niehs.nih.gov/health/topics/science/biomarkers/index.cfm
+%\end{thebibliography}
+%\begin{table}
+%	\centering
+%	\renewcommand{\arraystretch}{1.0}
+%	\footnotesize
+%	\caption{几种抗SARS-CoV-2 RdRp核苷类似物的化学结构}
+%	\begin{tabular}{cccc}%m{2cm}<{\centering}
+	%		\toprule
+	%		药物名称 & 瑞德西韦 & 莫努匹韦 & 法匹拉韦 \\
+	%		\midrule
+	%		代号 & GS­441524 & EIDD­2801 & T­705 \\
+	%		分子结构 & \includegraphics[width=0.22\linewidth]{pics/remde} & \includegraphics[width=0.25\linewidth]{pics/molnu} &
+	%		\includegraphics[width=0.15\linewidth]{pics/favi} \\
+	%		活性形式 & \includegraphics[width=0.25\linewidth]{pics/remde-act} & \includegraphics[width=0.20\linewidth]{pics/molnu-act} &
+	%		\includegraphics[width=0.25\linewidth]{pics/favi-act} \\
+	%		类似物 & \tabincell{c}{\includegraphics[width=0.25\linewidth]{pics/atp}\\ATP} & \tabincell{c}{\includegraphics[width=0.25\linewidth]{pics/gtp}\\GTP} &
+	%		\tabincell{c}{\includegraphics[width=0.25\linewidth]{pics/ctp}\\CTP} \\
+	%		\bottomrule
+	%	\end{tabular}%
+%	\label{tab:structure}%
+%\end{table}%
+
+%\begin{figure}[!h]
+%	\centering
+%	\includegraphics[width=0.8\linewidth]{"pics/base pairing"}
+%	\caption{莫努匹韦的可变碱基配对方式。获取自Kabinger等\citep{Kabinger2021}。}
+%	\label{fig:base-pairing}
+%\end{figure}
+
+
+% \begin{table}[!h]
+	% 	\centering
+	% 	%	\renewcommand{\arraystretch}{1.0}
+	% 	\footnotesize
+	% 	\caption{已被鉴定的SARS-CoV-2 RdRp中的关键突变或残基。}
+	% 	\begin{tabular}{cc}
+		% 		\toprule
+		% 		项目 & 关键突变或残基 \\
+		% 		\midrule
+		% 		部分可能使瑞德西韦失效的NSP12突变 & S861G，V557L，F476L，V553L\citep{Tchesnokov2020}，P323L\citep{Pachetti2020}，D484Y\citep{Martinot2021} \\
+		% 		RdRp催化活性相关的关键残基 & Asp618，Ser814，Asp760，Asp761，Asn691 \citep{Yin2020} \\
+		% 		计算模拟中发现的关键残基 & Asp618，Ser549，Arg555 \citep{Zhang2020}，Lys593，Asp865 \citep{Zhang2021} \\
+		% 		\bottomrule
+		% 	\end{tabular}%
+	% 	\label{tab:mutation}%
+	% \end{table}%
+
+\end{document}

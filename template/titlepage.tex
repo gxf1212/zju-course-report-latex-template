@@ -1,0 +1,102 @@
+%!TeX root = ../report.tex
+
+%标题页格式
+\definecolor{MyLightBlue}{rgb}{0.8,1,1}
+\let\origbaselineskip\baselineskip % 标题内部行距
+% 无副标题的单双栏好了
+
+\makeatletter
+
+\begin{titlepage}
+%	\pagecolor{MyLightBlue} % 背景颜色
+
+\begin{center}
+	\includegraphics[width=0.6\paperwidth]{logo/zjuchar.pdf}
+
+	\vspace{-10pt}
+
+	\zihao{-1} \songti 课程作业
+
+	\vskip 20pt
+	\includegraphics[width=0.15\paperwidth]{logo/zju.pdf}
+	\vskip 110pt
+
+	\begin{textblock*}{\textwidth}(1.15in+\hoffset,12.5cm) % {block width} (coords) 
+		\centering
+		\setlength{\baselineskip}{1.4\origbaselineskip} % 内部行距
+		\bfseries \zihao{-1} \thetitle 
+	
+		\vspace{0.5em}
+		\ifcsname substitle\endcsname
+		\zihao{2} \the\subtitle
+		\else
+		\hrule 
+		\vspace{0.5em}
+		\pgfornamenthan[scale=0.4]{60}
+		% \pgfornamenthan[scale=0.15]{58}
+		\fi
+	\end{textblock*}
+
+	\vskip 40pt
+
+	\zihao{4}\renewcommand{\arraystretch}{1.5}
+	\begin{tabularx}{.6\textwidth}{>{\fangsong}l>{\fangsong}X<{\centering}}
+		学生姓名： & \uline{\hfill \@author \hfill} \\
+		学生学号： & \uline{\hfill \the\stuId \hfill} \\
+		专业名称： & \uline{\hfill \the\major \hfill} \\
+		所在学院： & \uline{\hfill \the\college \hfill} \\
+		课程名称： & \uline{\hfill \the\course \hfill} \\
+%		\ifthenelse{\equal{\advisor}{}}{}{指导教师： & \uline{\hfill \the\advisor \hfill} \\}
+%		\ifthenelse{\equal{\collaborator}{}}{}{合作同学： & \uline{\hfill \the\collaborator \hfill} \\}
+%		\ifdefined\collaborator 合作同学： & \uline{\hfill \the\colaborator \hfill} \\ \fi
+%		\ifcsname @extrainfo\endcsname \@extrainfo \\ \fi
+ 	\end{tabularx}
+
+	\vskip 15pt
+
+	\zihao{-3} \bfseries
+	\begin{tabularx}{.6\textwidth}{>{\fangsong}l>{\fangsong}X<{\centering}}
+		作业完成日期 & \uline{\@date}
+	\end{tabularx}
+
+\end{center}
+\global\let\author\@empty
+\global\let\date\@empty
+\setcounter{footnote}{0}%
+
+% transparent background figure
+%	\begin{tikzpicture}[remember picture, overlay]
+%		\begin{pgfonlayer}{background}
+%		\node at ($(current page.south) +(0in,2.5in)$) {%
+%			\includegraphics[width=0.8\textwidth]{cover.png}};
+%		\end{pgfonlayer}
+%	\end{tikzpicture}
+
+	\clearpage{\pagestyle{empty}\cleardoublepage}
+\end{titlepage}
+
+%\ifx\the\myabstract\empty
+%\ifdefined\myabstract
+% do nothing
+\ifabstract
+	\pagestyle{empty}
+	\section*{摘要}
+	\vspace{0.5\baselineskip}
+	\zihao{-4}	\the\myabstract
+
+	%		\ifdefined\mykeywords
+	\ifkeywords
+		\vspace{\baselineskip}
+		\heikeyword \the\mykeywords
+	\fi
+\fi
+
+
+\setcounter{footnote}{0}
+\setcounter{page}{0}
+\clearpage{\pagestyle{empty}\cleardoublepage}
+%	\pagestyle{fancy}
+\pagestyle{original}
+
+
+\makeatother

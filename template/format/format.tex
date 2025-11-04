@@ -1,0 +1,35 @@
+% \input{template/format/general/format}
+% \input{template/format/major/\MajorFormat/format}
+
+\newcommand{\inputformat}[1]
+{
+    % For each format file `xxx.tex', do the following (the order matters):
+    %   1. Input template/format/general/xxx.tex            if exists
+    %   2. Input template/format/major/\MajorFormat/xxx.tex if exists
+
+    \IfFileExists{template/format/general/#1}
+    {
+        \input{template/format/general/#1}
+    }{}
+
+%    \IfFileExists{template/format/major/\MajorFormat/#1}
+%    {
+%        \input{template/format/major/\MajorFormat/#1}
+%    }{}
+
+}
+
+\inputformat{packages}
+\inputformat{commands}
+\inputformat{caption}
+\inputformat{geometry}
+\inputformat{layout}
+\inputformat{tables}
+\inputformat{heading}
+\inputformat{fonts}
+\inputformat{reference}
+\inputformat{numbering}
+%\inputformat{debugging}
+\inputformat{language}
+\inputformat{code}
+\inputformat{title}

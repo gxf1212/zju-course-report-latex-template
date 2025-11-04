@@ -1,0 +1,193 @@
+%!TeX root = ../report.tex
+
+%% 基本宏包和字体字号
+%\usepackage[UTF8,heading = true]{ctex}
+%\usepackage[top=2.54cm,bottom=2.54cm,left=2.8cm,right=2.8cm]{geometry}
+\usepackage{amsmath, amsfonts, amssymb} % 数学公式相关宏包
+\usepackage{color}      % color content
+\usepackage{graphicx}   % 导入图片
+\usepackage[small]{subfigure}  % 并排子图
+\usepackage{hyperref}
+\usepackage{url}
+%\usepackage{breakurl}	%网址换行
+\usepackage{bm}         % 加粗部分公式，比如\bm{aaa}aaa
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{longtable}  %长表格
+\usepackage{supertabular}%跨页表格
+\usepackage{tabularx}
+\usepackage{threeparttable} %表格注释
+\usepackage{changepage}
+\usepackage{siunitx}%输入角度
+\usepackage{appendix} 
+\usepackage{setspace} % 行距
+\usepackage{titling}
+\usepackage[absolute,overlay]{textpos} % 标题页，自定义文字位置
+\usepackage{iftex}
+\usepackage{xifthen}
+\usepackage{caption}
+\captionsetup{font={small}}
+\usepackage{fancyhdr}
+\usepackage{pgfornament-han,pgfornament}
+\usepackage{lastpage}
+%\usepackage{subfloat, subfigure, subfig}
+
+%一些信息
+\newtoks\subtitle % 副标题
+\newtoks\stuId % 学号
+\newtoks\major % 专业
+\newtoks\college % 学院
+\newtoks\course % 课程名
+\newtoks\collaborator % 合作者
+\newtoks\advisor % 指导教师
+\newcommand\extrainfo[2]{\gdef\@extrainfo{#1： & #2}} % 可选信息
+%\def\extrainfo #1,#2{#1： & #2 \\}
+
+%\newif\ifsubtitleexist\subtitleexistfalse %是否添加副标题，默认为假
+%\newif\ifabstractexist\abstractexistfalse %是否添加摘要，默认为假 
+% \ifabstractexist % 打开abstract
+\newif\iftwocolumn\twocolumnfalse %是否为双栏，默认为假（即单栏）
+\newif\ifeng\engfalse % 是否为英文
+\newif\ifcoloredtitle\coloredtitlefalse % 标题是否为彩色
+\newif\ifabstract\abstractfalse %是否添加摘要，默认为假
+\newif\ifkeywords\keywordsfalse %是否添加关键词，默认为假
+\newif\ifeng\engfalse % 是否为英文
+%\engtrue % default. 英文标记，将来一定做成选项！！
+%\engfalse 
+%% it's ok to \engtrue after \ifeng blah \fi
+\makeatletter
+\@ifclasswith{ctexart}{eng=true}{\engtrue}{\engfalse}
+\makeatother
+
+%% 基本页面和格式设置
+%\newif\ifbackgroundcolor\ifbackgroundcolorfalse % 是否添加背景颜色，默认为否
+%\ifbackgroundcolor
+%制作一个上下两种颜色的，类似Goodnotes	
+%\fi
+
+\input{template/format/format.tex}
+
+%\input{old_font.tex}
+\input{template/section_header.tex}  % overwrite header and footer settings
+
+% 为了fancy，没有用毕业论文里的页眉页脚
+\setlength{\headsep}{18pt}
+\setlength{\parskip}{0.5em}
+%\setstretch{1.25}
+\linespread{1.25}
+%{\sanhao\yh\renewcommand{\arraystretch}{1.5}\renewcommand{\baselinestretch}{1.2}
+	
+%修改摘要
+\usepackage{abstract}
+%\newcommand{\heiabstract}{\noindent\fangsong\selectfont\bfseries 摘要\normalfont}
+\newcommand{\heikeyword}{\noindent\fangsong\selectfont\bfseries 关键词：\normalfont}
+%\newcommand{\heitypeofthesis}{\noindent{\zihao{-4}\selectfont\bfseries 论文类型：}}
+\newtoks\myabstract %摘要
+\newtoks\mykeywords %关键词
+
+\coloredtitlefalse
+\ifcoloredtitle
+	\usepackage{xcolor}
+	\definecolor{mygreen}{RGB}{0,120,2}
+	\definecolor{myblue}{RGB}{60,113,183}
+	\definecolor{myorange}{RGB}{255,120,0}
+	\usepackage{titlesec}
+	\titleformat{\section}[hang]{\xiaoer\color{mygreen}\bfseries}{
+	}{-5pt}{}[\color{black}\normalfont]
+	\titleformat{\subsection}[hang]{\Large\color{myblue}\bfseries}{
+		\sanhao\bfseries{\color{myblue}\thesubsection}\enspace}{0pt}{}[\color{black}\normalfont]
+	\titleformat{\subsubsection}[hang]{\sihao\color{myorange}\bfseries}{}{0pt}{}[\color{black}\normalfont]
+\fi
+
+%参考文献
+\usepackage[square,numbers,super,sort&compress]{natbib} % round,authoryear
+\newcommand{\upcite}[1]{$^{\mbox{\scriptsize \cite{#1}}}$}%参考文献的上标引用
+
+
+
+%\usepackage[round,authoryear]{natbib}
+%\usepackage[super]{gbt7714}%authoryear
+%用选项代替\bibliographystyle{gbt7714-plain}unsrt
+%还有点乱，natbib和gbt二选一吧
+% old
+
+%\newcommand{\heirefname}{\hei 参考文献：\song}
+%\renewcommand{\abstractname}{}%改摘要的格式
+
+
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+
+%修改列表环境
+\usepackage{enumitem}
+\setenumerate[1]{itemsep=0pt,partopsep=0pt,parsep=\parskip,topsep=5pt,leftmargin=2em}
+\setitemize[1]{itemsep=0pt,partopsep=0pt,parsep=\parskip,topsep=5pt}
+\setdescription{itemsep=0pt,partopsep=0pt,parsep=\parskip,topsep=5pt}
+
+%更改脚注格式
+\usepackage{color}
+\renewcommand{\thefootnote}{\color{red}\arabic{footnote}}
+
+%% 升级设置
+
+%tikz
+\usepackage{tikz}
+\usetikzlibrary{calc,backgrounds}
+\tikzset{
+	arrow1/.style = {
+		draw = black, thick, -{Latex[length = 4mm, width = 1.5mm]},
+	}
+}
+
+% 汉风图纹	
+%\RequirePackage{pgfornament-han}
+%\RequirePackage{pgfornament}
+
+%彩色文本框
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable, theorems}
+\usepackage{colortbl}
+\tcbset{colframe = blue!50!black, colback = white,
+	colupper = red!50!black, fonttitle = \bfseries,
+	nobeforeafter, center title}
+
+%插入代码
+\usepackage{listings}
+\lstset{%自己定制的MATLAB格式，用mcode字体为啥不太好？
+	backgroundcolor=\color{red!5!green!5!blue!0},%代码块背景色为浅灰色
+	rulesepcolor= \color{gray}, %代码块边框颜色
+	breaklines=true,  %代码过长则换行
+	numbers=left, %设置行号位置
+	numberstyle=\scriptsize, %设置行号大小
+	basicstyle=\ttfamily,% 基本代码风格
+	keywordstyle=\color{blue}, %设置关键字颜色\bfseries
+	commentstyle=\rmfamily\color[cmyk]{1,0,1,0}, %设置注释颜色
+	stringstyle=\ttfamily\color{red!60!green!40!blue!80},
+	frame=shadowbox,%用方框框住代码块
+	%frame=singl
+	escapeinside=``, %逃逸字e, %设置边框格式符(1左面的键)，用于显示中文
+	extendedchars=false, %解决代码跨页时，章节标题，页眉等汉字不显示的问题
+	xleftmargin=2em,xrightmargin=2em, aboveskip=1em, %设置边距
+	tabsize=4, %设置tab空格数
+	showspaces=false, %不显示空格
+	showstringspaces=false,
+	captionpos=t,% 这段代码的名字所呈现的位置，t指的是top上面
+	columns=fullflexible
+}
+%\usepackage[framed,numbered,useliterate]{mcode}
+%basicstyle= \sffamily,% 基本代码风格
+%stringstyle= \ttfamily,
+%commentstyle=\rmfamily\itshape,%注释的风格，斜体
+
+%罗马数字
+\newcommand{\RNum}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+
+%写化学式
+\usepackage[version=4]{mhchem}
+
+
+%% other tests
+%\ifcsname foo\endcsname
+%\message{\string\foo\space is defined}%
+%\else
+%\message{no command \string\foo}%
+%\fi

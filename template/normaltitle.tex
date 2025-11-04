@@ -1,0 +1,60 @@
+\makeatletter
+
+\newcommand{\titlebody}{
+\begin{center}
+	{\xiaoer\heiti \@title}%
+	
+	\ifcsname substitle\endcsname
+	\vspace{1em}
+	\sanhao\songti \the\subtitle
+	\fi
+	
+	\begin{center} \renewcommand{\arraystretch}{1.5}
+		\begin{tabular}{c}
+			\sihao \@author \\
+			%\wuhao\@date \\
+		\end{tabular} \renewcommand{\arraystretch}{1}
+	\end{center} 
+	{\global\let\author\@empty}%
+	{\global\let\date\@empty}%
+\end{center}%
+\linespread{1.0}
+\setcounter{footnote}{0}
+\setcounter{page}{1}
+}
+
+\renewcommand*\maketitle{%
+	\linespread{0.8}
+	\iftwocolumn
+		\twocolumn[
+		\titlebody
+		\ifcsname @myabstract\endcsname
+			\vspace{-2em}
+			\begin{onecolabstract}
+				\linespread{1.1}
+				\zihao{-4} \heiabstract：\the\myabstract
+				
+				\heikeyword：\the\mykeywords
+				\vspace{1.5em}
+			\end{onecolabstract}
+		\fi]
+		\linespread{1.2} 
+	\else
+		\titlebody
+		\ifcsname @myabstract\endcsname
+			\vspace{-2em}
+			\begin{abstract}
+				\linespread{1.1}
+				\zihao{-4} \heiabstract：\the\myabstract
+				
+				\heikeyword：\the\mykeywords
+				\vspace{1.5em}
+			\end{abstract}
+		\fi
+	\fi
+
+}
+\makeatother
+
+
+\maketitle  %普通标题
