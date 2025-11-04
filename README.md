@@ -121,7 +121,7 @@ xelatex your-report.tex
 如有问题或建议，请通过以下方式联系：
 
 - 创建 GitHub Issue
-- 发送邮件至 [你的邮箱]
+- 发送邮件至 gxf1212@zju.edu.cn
 
 ---
 
